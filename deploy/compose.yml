@@ -1,0 +1,48 @@
+# anchor-social on a server that already runs Dokploy: its Traefik holds
+# ports 80 and 443 and routes social.withanchor.dev here through
+# traefik-anchor-social.yml. Nothing here publishes a port on the host.
+#
+# Run from this folder:  docker compose up -d --build
+name: anchor-social
+
+services:
+  # The Monid wrapper. Only the seller can reach it.
+  api:
+    build: { context: .., dockerfile: deploy/api.Dockerfile }
+    container_name: anchor-social-api
+    restart: unless-stopped
+    # MONID_API_KEY=... , written by the owner, root-only (chmod 600).
+    # Until it exists the api refuses to start, and nothing else is affected.
+    env_file:
+      - path: /etc/anchor-social/monid.env
+        required: false
+    environment: { HOST: 0.0.0.0, PORT: "4030" }
+    networks: [internal]
+
+  # Anchor's seller: asks for payment, calls the api, settles on delivery.
+  # Its config and sales ledger live in the seller-data volume.
+  seller:
+    build: { context: .., dockerfile: deploy/seller.Dockerfile }
+    container_name: anchor-social-seller
+    restart: unless-stopped
+    depends_on: [api]
+    volumes: [seller-data:/data]
+    networks: [internal, dokploy-network]
+    # Empty: Base Sepolia, from seller.json. base-mainnet: real funds.
+    environment: { SELLER_NETWORK: "${SELLER_NETWORK:-}" }
+
+  # The landing page.
+  site:
+    image: caddy:2-alpine
+    container_name: anchor-social-site
+    restart: unless-stopped
+    command: caddy file-server --root /srv --listen :8080
+    volumes: [../site:/srv:ro]
+    networks: [dokploy-network]
+
+networks:
+  internal: {}
+  dokploy-network: { external: true }
+
+volumes:
+  seller-data: {}

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok data, paid per call — Anchor Social</title>
+<meta name="description" content="A wrapper for Monid's TikTok endpoints: profiles, posts, captions and trends as JSON. Your agent pays 0.01 USDC per call from its own wallet, over x402, only when the data comes back. Test network only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f4f2ec}
+a{color:#0e1116}a:hover{color:#0b7a4b}
+code{font-family:"JetBrains Mono",ui-monospace,monospace}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg)}}
+.seq>*{animation:pop .5s ease both}
+.seq>*:nth-child(2){animation-delay:.6s}.seq>*:nth-child(3){animation-delay:1.2s}.seq>*:nth-child(4){animation-delay:1.8s}.seq>*:nth-child(5){animation-delay:2.4s}
+.cursor{animation:blink 1s steps(1) infinite}
+.sticker{animation:wiggle 3.5s ease-in-out infinite}
+@media (max-width: 640px){.navlink{display:none}.sticker{scale:.7;top:-48px !important;right:-14px !important}}
+@media (prefers-reduced-motion: reduce){.seq>*,.cursor,.sticker{animation:none}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Space Grotesk', system-ui, sans-serif; color: #0e1116; background: #f4f2ec; min-height: 100vh">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 28px">
+
+<!-- header -->
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap">
+  <a href="https://withanchor.dev" style="font-weight: 600; font-size: 22px; text-decoration: none; letter-spacing: -0.01em">anchor<span style="color: #19c37d">.</span> <span style="color: #5a5f67; font-weight: 500">social</span></a>
+  <nav style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-weight: 500; font-size: 15px">
+    <a href="#endpoints" class="navlink" style="text-decoration: none">Endpoints</a>
+    <a href="#setup" class="navlink" style="text-decoration: none">Setup</a>
+    <a href="#pay" class="navlink" style="text-decoration: none">Pay</a>
+    <a href="https://github.com/withanchor/anchor" class="navlink" style="text-decoration: none">GitHub</a>
+    <a href="https://withanchor.dev/docs/" style="background: #0e1116; color: #f4f2ec; padding: 11px 16px; border-radius: 8px; text-decoration: none">Read the docs</a>
+  </nav>
+</header>
+
+<!-- hero -->
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px 0 24px">
+  <div style="flex: 1 1 500px; min-width: 0">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <span style="border: 1px solid #c9c5b9; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: #3a3f47">4 ENDPOINTS</span>
+      <span style="border: 1px solid #c9c5b9; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: #3a3f47">NO API KEY</span>
+      <span style="background: #f6ecd4; color: #6b4e08; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em">TEST NETWORK · BETA</span>
+    </div>
+    <h1 style="font-size: clamp(48px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin: 22px 0 0">TikTok data,<br>paid <span style="background: #ff6b9a; padding: 0 12px; border-radius: 14px; display: inline-block; transform: rotate(-2deg)">per call.</span></h1>
+    <p style="font-size: 20px; line-height: 1.5; color: #3a3f47; margin: 24px 0 0; max-width: 540px">Profiles, posts, captions and the trending feed as clean JSON. Your agent pays <b style="color: #0e1116">0.01 USDC</b> a call from its own wallet, and only when the data comes back.</p>
+    <div style="display: flex; align-items: center; gap: 14px; margin-top: 26px; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 14px; padding: 14px 18px; max-width: 560px">
+      <span style="flex: none; background: #0e1116; color: #19c37d; font: 700 12px 'JetBrains Mono', monospace; padding: 6px 9px; border-radius: 8px">WRAPPER</span>
+      <p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: #3a3f47">A wrapper for <a href="https://monid.ai/tools/tiktok" style="font-weight: 600">Monid's TikTok endpoints</a>. Monid needs an account, an API key and a prepaid balance; here your agent needs just a wallet.</p>
+    </div>
+  </div>
+
+  <!-- live call visual -->
+  <div style="flex: 1 1 420px; min-width: 0; position: relative">
+    <div class="sticker" style="position: absolute; top: -26px; right: -8px; z-index: 2; background: #19c37d; color: #0e1116; border-radius: 999px; width: 104px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; box-shadow: 0 8px 20px rgba(14,17,22,0.18); transform: rotate(-6deg)">
+      <span style="font-size: 26px; line-height: 1">0.01</span><span style="font: 700 11px 'JetBrains Mono', monospace">USDC / CALL</span>
+    </div>
+    <div style="background: #0e1116; border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(14,17,22,0.22); color: #c9ced6; font: 13.5px/1.6 'JetBrains Mono', monospace">
+      <div style="display: flex; gap: 7px; margin-bottom: 16px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #ff6b9a"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #f2c14e"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #19c37d"></span></div>
+      <div class="seq" style="display: flex; flex-direction: column; gap: 12px">
+        <div><span style="color: #19c37d">agent →</span> <span style="color: #f4f2ec">GET /v1/tiktok/profile?handle=tiktok</span></div>
+        <div style="border-left: 2px solid #ff6b9a; padding-left: 12px"><span style="color: #ff6b9a; font-weight: 700">402</span> Payment Required<br><span style="color: #9aa1ab">0.01 USDC · Base Sepolia · to 0xA3b7…393F</span></div>
+        <div><span style="color: #19c37d">wallet ✎</span> signs 0.01 USDC <span style="color: #9aa1ab">(inside your rule)</span></div>
+        <div style="border-left: 2px solid #19c37d; padding-left: 12px"><span style="color: #19c37d; font-weight: 700">200</span> OK · settled on delivery</div>
+        <div style="background: #f4f2ec; color: #0e1116; border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 14px; font-family: 'Space Grotesk', sans-serif">
+          <div style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #ff6b9a; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: #0e1116">T</div>
+          <div style="min-width: 0"><div style="font-weight: 700; font-size: 17px">TikTok <span style="font-weight: 500; color: #5a5f67">@tiktok</span></div><div style="font: 12px 'JetBrains Mono', monospace; color: #3a3f47">{ "user": { "id": "107955", … } }</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- give this to your agent -->
+<section style="margin-top: 56px">
+  <div style="font: 500 13px 'JetBrains Mono', monospace; color: #5a5f67">Give this to your agent</div>
+  <div style="margin-top: 10px; background: #0e1116; color: #f4f2ec; border-radius: 14px; display: flex; align-items: flex-start; gap: 14px; padding: 18px 18px 18px 22px; flex-wrap: wrap">
+    <span style="color: #9aa1ab; font-family: 'JetBrains Mono', monospace">$</span>
+    <code style="flex: 1 1 220px; min-width: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word">Set up https://withanchor.dev/SKILL.md, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok.<span class="cursor" style="color: #19c37d">▍</span></code>
+    <button type="button" data-copy style="flex: none; border: 0; background: #19c37d; color: #0e1116; font: 600 14px 'Space Grotesk', sans-serif; padding: 12px 16px; border-radius: 9px; cursor: pointer; min-height: 44px">Copy</button>
+  </div>
+</section>
+
+<!-- the chain -->
+<section style="margin-top: 72px">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Where the 0.01 goes</h2>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 640px">A wrapper in the middle: your agent pays it per call; it pays Monid for the lookup.</p>
+  <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px">
+    <div style="flex: 1 1 200px; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 16px; padding: 18px">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0e1116" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M16 12.5h2"></path><path d="M3 9h18"></path></svg>
+      <div style="font-weight: 700; font-size: 18px; margin-top: 10px">Your agent's wallet</div>
+      <div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Test USDC, spent only inside a rule you signed.</div>
+    </div>
+    <div style="flex: 0 0 auto; align-self: center; text-align: center; font: 700 12px 'JetBrains Mono', monospace; color: #0b7a4b">0.01 USDC<br>→ x402</div>
+    <div style="flex: 1 1 200px; background: #0e1116; color: #f4f2ec; border-radius: 16px; padding: 18px">
+      <div style="font-weight: 700; font-size: 24px">anchor<span style="color: #19c37d">.</span> social</div>
+      <div style="color: #c9ced6; font-size: 14.5px; margin-top: 6px">Asks for payment, checks your input, settles only when the data is delivered, keeps a receipt.</div>
+    </div>
+    <div style="flex: 0 0 auto; align-self: center; text-align: center; font: 700 12px 'JetBrains Mono', monospace; color: #5a5f67">$0.00015<br>→ API</div>
+    <div style="flex: 1 1 200px; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 16px; padding: 18px">
+      <div style="font-weight: 700; font-size: 22px; color: #0e1116">Monid</div>
+      <div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Runs the Litescrape endpoint on our key and balance.</div>
+    </div>
+    <div style="flex: 0 0 auto; align-self: center; font: 700 16px 'JetBrains Mono', monospace; color: #5a5f67">→</div>
+    <div style="flex: 1 1 160px; background: #ff6b9a; border-radius: 16px; padding: 18px">
+      <div style="font-weight: 700; font-size: 20px">Public TikTok</div>
+      <div style="color: #0e1116; font-size: 14.5px; margin-top: 4px">Profiles, posts, captions, trends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- endpoints -->
+<section id="endpoints" style="margin-top: 80px">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Four lookups, one price</h2>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">A call without payment gets <code>402 Payment Required</code> with the price. Paid, it comes back as JSON.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 18px">
+    
+      <article style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font: 12px 'JetBrains Mono', monospace; color: #5a5f67">Litescrape · via Monid</span>
+          <span style="background: #19c37d; color: #0e1116; font: 700 12px 'JetBrains Mono', monospace; padding: 5px 9px; border-radius: 8px; white-space: nowrap; transform: rotate(3deg)">0.01 USDC</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: #ff6b9a; display: flex; align-items: center; justify-content: center; font: 700 15px 'JetBrains Mono', monospace">@</span>
+          <h3 style="font-size: 21px; margin: 0">Profile</h3>
+        </div>
+        <code style="font-size: 12.5px; color: #3a3f47">GET /v1/tiktok/profile</code>
+        <p style="margin: 0; color: #3a3f47; font-size: 14.5px; line-height: 1.5">A public profile and its statistics, by handle (with or without @) or numeric user_id.</p>
+        <div style="background: #0e1116; color: #c9ced6; border-radius: 10px; padding: 10px 12px; font: 12px/1.55 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1">{ &quot;user&quot;: { &quot;id&quot;, &quot;uniqueId&quot;,
+  &quot;nickname&quot;, &quot;avatarLarger&quot;,
+  &quot;signature&quot;, … }, stats }</div>
+        <code style="font-size: 12px; color: #0b7a4b; overflow-wrap: anywhere">?handle=tiktok</code>
+      </article>
+    
+      <article style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font: 12px 'JetBrains Mono', monospace; color: #5a5f67">Litescrape · via Monid</span>
+          <span style="background: #19c37d; color: #0e1116; font: 700 12px 'JetBrains Mono', monospace; padding: 5px 9px; border-radius: 8px; white-space: nowrap; transform: rotate(3deg)">0.01 USDC</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: #19c37d; display: flex; align-items: center; justify-content: center; font: 700 15px 'JetBrains Mono', monospace">▷</span>
+          <h3 style="font-size: 21px; margin: 0">Video</h3>
+        </div>
+        <code style="font-size: 12.5px; color: #3a3f47">GET /v1/tiktok/video</code>
+        <p style="margin: 0; color: #3a3f47; font-size: 14.5px; line-height: 1.5">One video or photo post with its media, author, music, hashtags and metrics. By url or video_id.</p>
+        <div style="background: #0e1116; color: #c9ced6; border-radius: 10px; padding: 10px 12px; font: 12px/1.55 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1">{ &quot;item&quot;: { &quot;id&quot;, &quot;desc&quot;,
+  &quot;createTime&quot;, &quot;video&quot;,
+  &quot;author&quot;, &quot;music&quot;, … } }</div>
+        <code style="font-size: 12px; color: #0b7a4b; overflow-wrap: anywhere">?url=https://www.tiktok.com/@user/video/…</code>
+      </article>
+    
+      <article style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font: 12px 'JetBrains Mono', monospace; color: #5a5f67">Litescrape · via Monid</span>
+          <span style="background: #19c37d; color: #0e1116; font: 700 12px 'JetBrains Mono', monospace; padding: 5px 9px; border-radius: 8px; white-space: nowrap; transform: rotate(3deg)">0.01 USDC</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: #f2c14e; display: flex; align-items: center; justify-content: center; font: 700 15px 'JetBrains Mono', monospace">“</span>
+          <h3 style="font-size: 21px; margin: 0">Transcript</h3>
+        </div>
+        <code style="font-size: 12.5px; color: #3a3f47">GET /v1/tiktok/transcript</code>
+        <p style="margin: 0; color: #3a3f47; font-size: 14.5px; line-height: 1.5">A post's captions as full text and timed segments. By url or video_id; optional language, such as eng-US.</p>
+        <div style="background: #0e1116; color: #c9ced6; border-radius: 10px; padding: 10px 12px; font: 12px/1.55 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1">{ &quot;text&quot;: &quot;…&quot;,
+  &quot;segments&quot;: [
+    { &quot;start&quot;, &quot;end&quot;, &quot;text&quot; } ] }</div>
+        <code style="font-size: 12px; color: #0b7a4b; overflow-wrap: anywhere">?video_id=…&amp;language=eng-US</code>
+      </article>
+    
+      <article style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span style="font: 12px 'JetBrains Mono', monospace; color: #5a5f67">Litescrape · via Monid</span>
+          <span style="background: #19c37d; color: #0e1116; font: 700 12px 'JetBrains Mono', monospace; padding: 5px 9px; border-radius: 8px; white-space: nowrap; transform: rotate(3deg)">0.01 USDC</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 38px; height: 38px; border-radius: 11px; background: #9fb7ff; display: flex; align-items: center; justify-content: center; font: 700 15px 'JetBrains Mono', monospace">↗</span>
+          <h3 style="font-size: 21px; margin: 0">Trending</h3>
+        </div>
+        <code style="font-size: 12.5px; color: #3a3f47">GET /v1/tiktok/trending</code>
+        <p style="margin: 0; color: #3a3f47; font-size: 14.5px; line-height: 1.5">A page of TikTok's trending feed: a rotating sample, not dated or regional. count 1 to 35, default 10.</p>
+        <div style="background: #0e1116; color: #c9ced6; border-radius: 10px; padding: 10px 12px; font: 12px/1.55 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1">{ &quot;items&quot;: [ { &quot;author&quot;,
+  &quot;authorStats&quot;,
+  &quot;challenges&quot;, … } ] }</div>
+        <code style="font-size: 12px; color: #0b7a4b; overflow-wrap: anywhere">?count=10</code>
+      </article>
+    
+  </div>
+  <div style="margin-top: 18px; border: 1.5px dashed #b9b5a9; border-radius: 14px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px">
+    <code style="font-weight: 700">GET /v1</code><span style="color: #3a3f47">Every route, its inputs and what it returns, as JSON. For agents deciding what to buy.</span><span style="background: #e3e8f4; color: #24407a; font: 700 12px 'JetBrains Mono', monospace; padding: 4px 8px; border-radius: 7px">FREE</span>
+  </div>
+</section>
+
+<!-- pay on delivery -->
+<section style="margin-top: 80px; background: #0e1116; color: #f4f2ec; border-radius: 28px; padding: 44px clamp(22px, 4vw, 48px)">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">You pay only for an answer</h2>
+  <p style="color: #c9ced6; font-size: 17px; margin: 8px 0 30px; max-width: 640px">Your payment is checked before the lookup and settled only after it succeeds.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px">
+    
+      <div style="border-top: 3px solid #ff6b9a; padding-top: 14px">
+        <div style="font: 700 13px 'JetBrains Mono', monospace; color: #ff6b9a">01</div>
+        <div style="font-weight: 700; font-size: 20px; margin-top: 6px">Ask</div>
+        <div style="color: #c9ced6; font-size: 15px; margin-top: 4px; line-height: 1.5">Your agent calls a route. The answer is 402, with the price, the network and where it goes.</div>
+      </div>
+    
+      <div style="border-top: 3px solid #f2c14e; padding-top: 14px">
+        <div style="font: 700 13px 'JetBrains Mono', monospace; color: #f2c14e">02</div>
+        <div style="font-weight: 700; font-size: 20px; margin-top: 6px">Sign</div>
+        <div style="color: #c9ced6; font-size: 15px; margin-top: 4px; line-height: 1.5">Its wallet signs exactly that price, inside the rule you signed. Nothing has moved yet.</div>
+      </div>
+    
+      <div style="border-top: 3px solid #9fb7ff; padding-top: 14px">
+        <div style="font: 700 13px 'JetBrains Mono', monospace; color: #9fb7ff">03</div>
+        <div style="font-weight: 700; font-size: 20px; margin-top: 6px">Look up</div>
+        <div style="color: #c9ced6; font-size: 15px; margin-top: 4px; line-height: 1.5">The signed payment is verified, then the data is fetched through Monid.</div>
+      </div>
+    
+      <div style="border-top: 3px solid #19c37d; padding-top: 14px">
+        <div style="font: 700 13px 'JetBrains Mono', monospace; color: #19c37d">04</div>
+        <div style="font-weight: 700; font-size: 20px; margin-top: 6px">Settle</div>
+        <div style="color: #c9ced6; font-size: 15px; margin-top: 4px; line-height: 1.5">Only a delivered answer is settled on the chain, and recorded with a receipt.</div>
+      </div>
+    
+  </div>
+  <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+    <span style="color: #9aa1ab; font: 13px 'JetBrains Mono', monospace; margin-right: 6px">Charged 0 when:</span>
+    <span style="background: #262b33; border-radius: 999px; padding: 7px 13px; font-size: 14px"><b style="color: #ff6b9a">400</b> bad input</span>
+    <span style="background: #262b33; border-radius: 999px; padding: 7px 13px; font-size: 14px"><b style="color: #ff6b9a">404</b> nothing found</span>
+    <span style="background: #262b33; border-radius: 999px; padding: 7px 13px; font-size: 14px"><b style="color: #ff6b9a">422</b> input refused</span>
+    <span style="background: #262b33; border-radius: 999px; padding: 7px 13px; font-size: 14px"><b style="color: #ff6b9a">5xx</b> a failure on our side</span>
+    <span style="background: #262b33; border-radius: 999px; padding: 7px 13px; font-size: 14px"><b style="color: #ff6b9a">504</b> too slow (16 s)</span>
+  </div>
+</section>
+
+<!-- setup -->
+<section id="setup" style="margin-top: 80px">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Setup, in six moves</h2>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">About five minutes. Your agent does the green ones; the dark ones ask for passphrases, so only you do those.</p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #19c37d; color: #0e1116; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">1</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Installs Anchor</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Reads the skill, checks for Node 22.18 or later, installs the withanchor command, then hands the next three steps to you.</div>
+        
+      </div>
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #0e1116; color: #f4f2ec; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">2</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Make a test wallet</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Seals a wallet and a rule key under passphrases you choose, and prints the address. Fund it at faucet.circle.com.</div>
+        
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor init</code>
+        
+      </div>
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #0e1116; color: #f4f2ec; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">3</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Sign a rule that may pay this API</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">0.01 USDC a call, 0.05 in all, for one day, to this API and no other. Your agent cannot change it.</div>
+        
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor policy create --asset USDC --max-per-payment 10000 --max-total 50000 --destination 0xA3b74f01364e8456e4a5128707AC76cc16F6393F --expires-in 1d</code>
+        
+      </div>
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #0e1116; color: #f4f2ec; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">4</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Start the signer</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">It holds the wallet and signs only what your rule allows. Leave it running in its own terminal.</div>
+        
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor signer</code>
+        
+      </div>
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #19c37d; color: #0e1116; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">5</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Adds Anchor to itself</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">With your OK it runs withanchor mcp install for its own tool, such as Claude Code or Cursor, and gets quote, pay and read.</div>
+        
+      </div>
+    
+      <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #19c37d; color: #0e1116; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">6</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
+        </div>
+        <div style="font-weight: 700; font-size: 19px">Quotes, pays, shows you @tiktok</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Quotes the profile (free: 0.01 USDC to this API), pays it, and gets the profile back as JSON. A failed lookup is not charged.</div>
+        
+      </div>
+    
+  </div>
+  <p style="color: #5a5f67; font-size: 14px; margin: 16px 0 0">Tested with Anchor 0.2.0-beta.0. Until it is on npm (around 18 December 2026), install it from <a href="https://github.com/withanchor/anchor">the repository</a>.</p>
+</section>
+
+<!-- pay -->
+<section id="pay" style="margin-top: 80px">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Pay with Anchor, or any x402 client</h2>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Test USDC is free at <a href="https://faucet.circle.com">faucet.circle.com</a> (network Base Sepolia). It has no value; no real money moves here.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px">
+    <div style="flex: 1 1 420px; min-width: 0; background: #0e1116; color: #c9ced6; border-radius: 18px; padding: 22px">
+      <div style="font: 700 12px 'JetBrains Mono', monospace; color: #19c37d; letter-spacing: 0.05em">ANCHOR · FROM A TERMINAL</div>
+      <code style="display: block; margin-top: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #9aa1ab"># once the wallet, rule and signer are set up</span>
+<span style="color: #19c37d">$</span> <span style="color: #f4f2ec">npx @withanchor/cli@beta fetch 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --max 0.01</span></code>
+      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5">The rule caps each payment at 0.01 and the total at 0.05, and names this API's address as the only one it may pay. Guides: <a href="https://withanchor.dev/docs/" style="color: #f4f2ec">withanchor.dev/docs</a>.</p>
+    </div>
+    <div style="flex: 1 1 340px; min-width: 0; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 22px">
+      <div style="font: 700 12px 'JetBrains Mono', monospace; color: #5a5f67; letter-spacing: 0.05em">ANY x402 v2 CLIENT · THE 402 TERMS</div>
+      <div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin-top: 14px; font: 13.5px 'JetBrains Mono', monospace">
+        <span style="color: #5a5f67">scheme</span><span>exact</span>
+        <span style="color: #5a5f67">network</span><span>eip155:84532 (Base Sepolia)</span>
+        <span style="color: #5a5f67">asset</span><span>USDC 0x036C…CF7e</span>
+        <span style="color: #5a5f67">amount</span><span>10000 (0.01 USDC)</span>
+        <span style="color: #5a5f67">valid for</span><span>up to 60 s</span>
+      </div>
+      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #3a3f47">In the unpaid answer's <code>PAYMENT-REQUIRED</code> header. Clients such as Coinbase's <code>@x402/fetch</code> read them and pay on their own.</p>
+    </div>
+  </div>
+</section>
+
+<!-- tested live: receipts -->
+<section style="margin-top: 80px">
+  <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Tested live</h2>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">16 December 2026: one paid profile call on Base with real USDC, and two on Base Sepolia with test USDC. All three delivered and confirmed at the finalised block.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 22px">
+    
+      <div style="flex: 1 1 320px; min-width: 0; background: #fffdf8; border: 1px solid #dedad0; border-radius: 6px; padding: 22px 24px; font: 13px/1.7 'JetBrains Mono', monospace; box-shadow: 0 10px 24px rgba(14,17,22,0.08); transform: rotate(-0.8deg)">
+        <div style="text-align: center; font-weight: 700; letter-spacing: 0.12em">RECEIPT</div>
+        <div style="text-align: center; color: #5a5f67">anchor. social</div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">buyer</span><span>Anchor, signed rule</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">bought</span><span>GET /v1/tiktok/profile</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">delivered</span><span>yes, HTTP 200</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">network</span><span>Base</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">block</span><span>71313255</span></div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px"><span>TOTAL</span><span>0.01 USDC</span></div>
+        <a href="https://basescan.org/tx/0xf64990ca7ec2b7db103c56f7b8a398567230d0c7866cb4aaf4070e7e6757d484" style="display: block; text-align: center; margin-top: 12px; color: #0b7a4b; font-weight: 700">0xf64990ca…d484 ↗</a>
+      </div>
+    
+      <div style="flex: 1 1 320px; min-width: 0; background: #fffdf8; border: 1px solid #dedad0; border-radius: 6px; padding: 22px 24px; font: 13px/1.7 'JetBrains Mono', monospace; box-shadow: 0 10px 24px rgba(14,17,22,0.08); transform: rotate(1deg)">
+        <div style="text-align: center; font-weight: 700; letter-spacing: 0.12em">RECEIPT</div>
+        <div style="text-align: center; color: #5a5f67">anchor. social</div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">buyer</span><span>official x402 client</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">bought</span><span>GET /v1/tiktok/profile</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">delivered</span><span>yes, HTTP 200</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">network</span><span>Base Sepolia</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">block</span><span>72574004</span></div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px"><span>TOTAL</span><span>0.01 test USDC</span></div>
+        <a href="https://sepolia.basescan.org/tx/0x964cc3ae394b41abd3fef15b09df26c6c11cd113e8d1bf8d45dc792fc448ec13" style="display: block; text-align: center; margin-top: 12px; color: #0b7a4b; font-weight: 700">0x964cc3ae…ec13 ↗</a>
+      </div>
+    
+      <div style="flex: 1 1 320px; min-width: 0; background: #fffdf8; border: 1px solid #dedad0; border-radius: 6px; padding: 22px 24px; font: 13px/1.7 'JetBrains Mono', monospace; box-shadow: 0 10px 24px rgba(14,17,22,0.08); transform: rotate(-1.2deg)">
+        <div style="text-align: center; font-weight: 700; letter-spacing: 0.12em">RECEIPT</div>
+        <div style="text-align: center; color: #5a5f67">anchor. social</div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">buyer</span><span>Anchor, signed rule</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">bought</span><span>GET /v1/tiktok/profile</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">delivered</span><span>yes, HTTP 200</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">network</span><span>Base Sepolia</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 10px"><span style="color: #5a5f67">block</span><span>72574537</span></div>
+        <div style="border-top: 1.5px dashed #b9b5a9; margin: 12px 0"></div>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 15px"><span>TOTAL</span><span>0.01 test USDC</span></div>
+        <a href="https://sepolia.basescan.org/tx/0xc5831bebd6f0d7100a044dddf6376edb1f440235f4ae9099accdaf9779b878fc" style="display: block; text-align: center; margin-top: 12px; color: #0b7a4b; font-weight: 700">0xc5831beb…78fc ↗</a>
+      </div>
+    
+  </div>
+</section>
+
+<!-- small print -->
+<section style="margin-top: 80px">
+  <h2 style="font-size: 28px; letter-spacing: -0.02em; margin: 0 0 18px">The small print</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Test network only.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Base Sepolia and test USDC, until further notice.</div></div>
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Beta.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Selling with Anchor is in beta, version 0.2.0-beta.0.</div></div>
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Refunds and receipts.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Empty or wrong answer? Ask through <a href="https://withanchor.dev">withanchor.dev</a> within 7 days with your transaction hash; refunded in full.</div></div>
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Limits.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">120 requests a minute per address; 60 paid requests a minute per wallet.</div></div>
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>The data.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">From public TikTok pages, through Monid and its provider Litescrape. Fields may change. Not affiliated with TikTok or Monid.</div></div>
+  </div>
+</section>
+
+<footer style="margin-top: 72px; padding: 26px 0 44px; border-top: 1px solid #c9c5b9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #5a5f67; font-size: 14px">
+  <span>A wrapper for <a href="https://monid.ai">Monid</a>, paid from your agent's wallet with <a href="https://withanchor.dev">Anchor</a>, the open-source payments engine.</span>
+  <span><a href="https://github.com/withanchor/anchor">GitHub</a> · <a href="https://withanchor.dev/docs/">Docs</a></span>
+</footer>
+
+</div>
+</div>
+<script>
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText("Set up https://withanchor.dev/SKILL.md, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok."); button.textContent = 'Copied'; }
+      catch { button.textContent = 'Select and copy'; }
+      setTimeout(() => (button.textContent = 'Copy'), 1600);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Copy to /etc/dokploy/traefik/dynamic/anchor-social.yml on the server.
+# Traefik watches that folder; this file touches no other site's routes.
+http:
+  routers:
+    anchor-social-api:
+      rule: Host(`social.withanchor.dev`) && (PathPrefix(`/v1`) || Path(`/health`))
+      entryPoints: [websecure]
+      service: anchor-social-seller
+      tls: { certResolver: letsencrypt }
+    anchor-social-site:
+      rule: Host(`social.withanchor.dev`)
+      entryPoints: [websecure]
+      service: anchor-social-site
+      tls: { certResolver: letsencrypt }
+    anchor-social-http:
+      rule: Host(`social.withanchor.dev`)
+      entryPoints: [web]
+      middlewares: [anchor-social-https]
+      service: anchor-social-site
+  middlewares:
+    anchor-social-https:
+      redirectScheme: { scheme: https, permanent: true }
+  services:
+    anchor-social-seller:
+      loadBalancer: { servers: [{ url: "http://anchor-social-seller:4021" }] }
+    anchor-social-site:
+      loadBalancer: { servers: [{ url: "http://anchor-social-site:8080" }] }

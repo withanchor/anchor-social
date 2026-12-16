@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "upstream": { "url": "http://127.0.0.1:4030", "timeoutSeconds": 18, "maxRequestBytes": 1000000, "maxResponseBytes": 5000000 },
+  "network": "base-sepolia",
+  "payTo": "0xYourAddress",
+  "facilitator": { "use": "x402org" },
+  "delivery": "included",
+  "routes": [
+    { "method": "GET", "path": "/v1/tiktok/profile", "price": "0.01", "flow": "authorization", "description": "A public TikTok profile and its statistics, by handle or user_id.", "mimeType": "application/json" },
+    { "method": "GET", "path": "/v1/tiktok/video", "price": "0.01", "flow": "authorization", "description": "One TikTok video or photo post with its media and metrics, by url or video_id.", "mimeType": "application/json" },
+    { "method": "GET", "path": "/v1/tiktok/transcript", "price": "0.01", "flow": "authorization", "description": "A TikTok post's captions with timed segments, by url or video_id.", "mimeType": "application/json" },
+    { "method": "GET", "path": "/v1/tiktok/trending", "price": "0.01", "flow": "authorization", "description": "A page of TikTok's trending feed, count 1 to 35.", "mimeType": "application/json" },
+    { "method": "GET", "path": "/v1", "free": true },
+    { "method": "GET", "path": "/health", "free": true }
+  ],
+  "refunds": { "terms": "Not charged if the data is not delivered; refunded in full on request if a delivered answer was empty or wrong.", "contact": "mailto:you@example.com", "windowDays": 7 },
+  "limits": { "perSource": { "requests": 120, "seconds": 60 }, "perBuyer": { "requests": 60, "seconds": 60 }, "blockedBuyers": [], "forwardedFrom": ["127.0.0.1", "::1"] }
+}

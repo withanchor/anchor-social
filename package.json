@@ -1,0 +1,13 @@
+{
+  "name": "anchor-social",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A paid TikTok data API: Monid's Litescrape endpoints, sold per request through Anchor's seller over x402.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
