@@ -9,7 +9,7 @@ ports 80 and 443, so instead of the Caddy plan below:
 - `deploy/compose.yml` runs three containers from `/opt/anchor-social`:
   `anchor-social-api` (the wrapper, on a private network only),
   `anchor-social-seller` (Anchor's seller from the public repository at
-  `14783f8`; its config and sales ledger in the `seller-data` volume) and
+  `dc80a12`, which gives an https resource URL behind Traefik; its config and sales ledger in the `seller-data` volume) and
   `anchor-social-site` (the page). None publishes a port on the host.
 - `deploy/traefik-anchor-social.yml` is copied to
   `/etc/dokploy/traefik/dynamic/anchor-social.yml`: `/v1` and `/health` go
