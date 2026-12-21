@@ -237,7 +237,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <!-- setup -->
 <section id="setup" style="margin-top: 80px">
   <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Setup, in six moves</h2>
-  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Each call costs real USDC on Base, so the wallet, the rule and the signer are Anchor's real-funds ones; a test wallet does not pay this API. <a href="https://withanchor.dev/docs/mainnet/">The real-funds guide</a> has every step. Your agent does the green ones; the dark ones ask for passphrases, so only you do those.</p>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Each call costs real USDC on Base, so the wallet, the rule and the signer are Anchor's real-funds ones; a test wallet does not pay this API. <a href="https://withanchor.dev/docs/mainnet/">The real-funds guide</a> has every step. Your agent does the green ones; the dark ones ask for a passphrase or for your own word at the terminal, so only you do those.</p>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
     
       <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
@@ -246,7 +246,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
           <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
         </div>
         <div style="font-weight: 700; font-size: 19px">Installs Anchor</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Reads the skill, checks for Node 22.18 or later, installs the withanchor command, then hands the next three steps to you.</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Reads the skill, checks for Node 22.18 or later, installs the withanchor command, then hands the next four steps to you.</div>
         
       </div>
     
@@ -288,11 +288,13 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
     
       <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; align-items: center; gap: 10px">
-          <span style="width: 34px; height: 34px; border-radius: 50%; background: #19c37d; color: #0e1116; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">5</span>
-          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
+          <span style="width: 34px; height: 34px; border-radius: 50%; background: #0e1116; color: #f4f2ec; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">5</span>
+          <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
         </div>
-        <div style="font-weight: 700; font-size: 19px">Adds Anchor to itself</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">With your OK it runs withanchor mcp install for its own tool, such as Claude Code or Cursor, with the settings file from step 3, and gets quote, pay and read.</div>
+        <div style="font-weight: 700; font-size: 19px">Add Anchor to your agent</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Your agent shows you the command for its own tool, such as Claude Code or Cursor, with the settings file from step 3. You run it at your terminal and type the network's name, base-mainnet, when asked: only a person hands an agent the way to pay real funds. Your agent then has quote, pay and read.</div>
+        
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor mcp install claude-code --env .env.base-mainnet</code>
         
       </div>
     
@@ -307,7 +309,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
       </div>
     
   </div>
-  <p style="color: #5a5f67; font-size: 14px; margin: 16px 0 0">Tested with Anchor 0.2.0-beta.0. Until it is on npm (around 18 December 2026), install it from <a href="https://github.com/withanchor/anchor">the repository</a>.</p>
+  <p style="color: #5a5f67; font-size: 14px; margin: 16px 0 0">Tested with Anchor 0.2.0-beta.0. It has been on npm since 18 December 2026, under the <code>beta</code> tag: <code>npx @withanchor/cli@beta</code>.</p>
 </section>
 
 <!-- pay -->

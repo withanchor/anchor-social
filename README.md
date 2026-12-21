@@ -150,9 +150,9 @@ npm test
    npx @withanchor/cli@beta sell start --config seller/my-seller.json
    ```
 
-   Until `@withanchor/cli@beta` is on npm (expected around 18 December
-   2026), run the same command from a checkout of
-   https://github.com/withanchor/anchor:
+   `@withanchor/cli@beta` is Anchor 0.2.0-beta.0, on npm since 18 December
+   2026. From a checkout of https://github.com/withanchor/anchor the same
+   command is
    `node packages/cli/src/main.ts sell start --config C:\path\to\seller\my-seller.json`.
 
 The sales ledger is written beside the config (`*.ledger.jsonl`,

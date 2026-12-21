@@ -49,9 +49,8 @@ To read the price, paying nothing:
 npx @withanchor/cli@beta quote 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --network base-mainnet
 ```
 
-**Beta.** `@beta` is Anchor 0.2.0-beta.0, due on npm around 18 December
-2026. Until then it runs from a checkout of
-https://github.com/withanchor/anchor.
+**Beta.** `@beta` is Anchor 0.2.0-beta.0, on npm since 18 December 2026
+under the `beta` tag. Plain `npx @withanchor/cli` is 0.1.0.
 
 ### Pay with any x402 client
 
