@@ -10,9 +10,9 @@ Public TikTok profiles, posts, captions and the trending feed, as clean
 JSON. No account, no API key, no subscription: each request pays for
 itself, 0.01 USDC, over x402.
 
-**Test network only.** This runs on Base Sepolia with test USDC, which
-has no value. Get some free at https://faucet.circle.com (network Base
-Sepolia). No real money moves.
+**Real money.** Since 21 December 2026 this runs on Base, for real USDC:
+each paid call costs 0.01 USDC of real money. Test USDC does not pay it,
+and a payment on a blockchain is final.
 
 ### What you can ask for
 
@@ -36,12 +36,18 @@ found, or a failure on our side: you get the error and are not charged.
 Anchor, the open-source payments engine, pays under a spending rule you
 sign: a price cap per request, a total, one recipient.
 
-```bash
-npx @withanchor/cli@beta fetch 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --max 0.01
-```
+Because the money is real, the buyer needs a real-funds setup: a wallet
+made for real funds, a rule that names this API's address, the signer, and
+Anchor's payment server, which your agent pays through. A test wallet does
+not pay it, and `fetch` pays on test networks only. The guide:
+https://withanchor.dev/docs/mainnet/. The payment server never pays more
+than 0.10 USDC a payment or 2.00 USDC in total.
 
-Setting up a buyer (a test wallet, a rule, the signer) takes a few
-minutes: https://withanchor.dev/docs/
+To read the price, paying nothing:
+
+```bash
+npx @withanchor/cli@beta quote 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --network base-mainnet
+```
 
 **Beta.** `@beta` is Anchor 0.2.0-beta.0, due on npm around 18 December
 2026. Until then it runs from a checkout of
@@ -50,9 +56,11 @@ https://github.com/withanchor/anchor.
 ### Pay with any x402 client
 
 The answer to an unpaid request carries a standard x402 v2
-`PAYMENT-REQUIRED` header: scheme `exact`, network `eip155:84532` (Base
-Sepolia), asset USDC, amount `10000` (0.01 USDC). Any x402 client that
-speaks v2 can pay it, such as Coinbase's `@x402/fetch`.
+`PAYMENT-REQUIRED` header: scheme `exact`, network `eip155:8453` (Base),
+asset USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`), amount `10000`
+(0.01 USDC), to `0xA3b74f01364e8456e4a5128707AC76cc16F6393F`, valid for up
+to 60 s (read on 21 December 2026). Any x402 client that speaks v2 and
+holds USDC on Base can pay it, such as Coinbase's `@x402/fetch`.
 
 ### Receipts and refunds
 
@@ -63,7 +71,8 @@ answer is refunded in full.
 
 ### The small print
 
-- Test network only, until further notice.
+- Real USDC on Base since 21 December 2026. Before that, Base Sepolia and
+  test USDC.
 - Data comes from public TikTok pages through a third-party data provider;
   fields may change. Not affiliated with TikTok.
 - Limits: 120 requests a minute per address, 60 paid requests a minute per

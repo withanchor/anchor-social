@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TikTok data, paid per call — Anchor Social</title>
-<meta name="description" content="A wrapper for Monid's TikTok endpoints: profiles, posts, captions and trends as JSON. Your agent pays 0.01 USDC per call from its own wallet, over x402, only when the data comes back. Test network only.">
+<meta name="description" content="A wrapper for Monid's TikTok endpoints: profiles, posts, captions and trends as JSON. Your agent pays 0.01 USDC per call from its own wallet, over x402, only when the data comes back. Real USDC on Base: each call costs real money.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
     <div style="display: flex; gap: 8px; flex-wrap: wrap">
       <span style="border: 1px solid #c9c5b9; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: #3a3f47">4 ENDPOINTS</span>
       <span style="border: 1px solid #c9c5b9; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em; color: #3a3f47">NO API KEY</span>
-      <span style="background: #f6ecd4; color: #6b4e08; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em">TEST NETWORK · BETA</span>
+      <span style="background: #f6ecd4; color: #6b4e08; border-radius: 999px; padding: 5px 12px; font: 500 12px 'JetBrains Mono', monospace; letter-spacing: 0.04em">REAL USDC · BETA</span>
     </div>
     <h1 style="font-size: clamp(48px, 7vw, 84px); line-height: 0.98; letter-spacing: -0.035em; font-weight: 700; margin: 22px 0 0">TikTok data,<br>paid <span style="background: #ff6b9a; padding: 0 12px; border-radius: 14px; display: inline-block; transform: rotate(-2deg)">per call.</span></h1>
     <p style="font-size: 20px; line-height: 1.5; color: #3a3f47; margin: 24px 0 0; max-width: 540px">Profiles, posts, captions and the trending feed as clean JSON. Your agent pays <b style="color: #0e1116">0.01 USDC</b> a call from its own wallet, and only when the data comes back.</p>
@@ -63,7 +63,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
       <div style="display: flex; gap: 7px; margin-bottom: 16px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #ff6b9a"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #f2c14e"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #19c37d"></span></div>
       <div class="seq" style="display: flex; flex-direction: column; gap: 12px">
         <div><span style="color: #19c37d">agent →</span> <span style="color: #f4f2ec">GET /v1/tiktok/profile?handle=tiktok</span></div>
-        <div style="border-left: 2px solid #ff6b9a; padding-left: 12px"><span style="color: #ff6b9a; font-weight: 700">402</span> Payment Required<br><span style="color: #9aa1ab">0.01 USDC · Base Sepolia · to 0xA3b7…393F</span></div>
+        <div style="border-left: 2px solid #ff6b9a; padding-left: 12px"><span style="color: #ff6b9a; font-weight: 700">402</span> Payment Required<br><span style="color: #9aa1ab">0.01 USDC · Base · to 0xA3b7…393F</span></div>
         <div><span style="color: #19c37d">wallet ✎</span> signs 0.01 USDC <span style="color: #9aa1ab">(inside your rule)</span></div>
         <div style="border-left: 2px solid #19c37d; padding-left: 12px"><span style="color: #19c37d; font-weight: 700">200</span> OK · settled on delivery</div>
         <div style="background: #f4f2ec; color: #0e1116; border-radius: 14px; padding: 14px; display: flex; align-items: center; gap: 14px; font-family: 'Space Grotesk', sans-serif">
@@ -80,7 +80,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
   <div style="font: 500 13px 'JetBrains Mono', monospace; color: #5a5f67">Give this to your agent</div>
   <div style="margin-top: 10px; background: #0e1116; color: #f4f2ec; border-radius: 14px; display: flex; align-items: flex-start; gap: 14px; padding: 18px 18px 18px 22px; flex-wrap: wrap">
     <span style="color: #9aa1ab; font-family: 'JetBrains Mono', monospace">$</span>
-    <code style="flex: 1 1 220px; min-width: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word">Set up https://withanchor.dev/SKILL.md, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok.<span class="cursor" style="color: #19c37d">▍</span></code>
+    <code style="flex: 1 1 220px; min-width: 0; font-size: 15px; line-height: 1.6; white-space: pre-wrap; word-break: break-word">Set up https://withanchor.dev/SKILL.md for real funds on Base, as https://withanchor.dev/docs/mainnet/ sets out, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok. Tell me the price and wait for my go-ahead before you pay.<span class="cursor" style="color: #19c37d">▍</span></code>
     <button type="button" data-copy style="flex: none; border: 0; background: #19c37d; color: #0e1116; font: 600 14px 'Space Grotesk', sans-serif; padding: 12px 16px; border-radius: 9px; cursor: pointer; min-height: 44px">Copy</button>
   </div>
 </section>
@@ -93,7 +93,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
     <div style="flex: 1 1 200px; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 16px; padding: 18px">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0e1116" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M16 12.5h2"></path><path d="M3 9h18"></path></svg>
       <div style="font-weight: 700; font-size: 18px; margin-top: 10px">Your agent's wallet</div>
-      <div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Test USDC, spent only inside a rule you signed.</div>
+      <div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Real USDC on Base, spent only inside a rule you signed.</div>
     </div>
     <div style="flex: 0 0 auto; align-self: center; text-align: center; font: 700 12px 'JetBrains Mono', monospace; color: #0b7a4b">0.01 USDC<br>→ x402</div>
     <div style="flex: 1 1 200px; background: #0e1116; color: #f4f2ec; border-radius: 16px; padding: 18px">
@@ -237,7 +237,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <!-- setup -->
 <section id="setup" style="margin-top: 80px">
   <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Setup, in six moves</h2>
-  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">About five minutes. Your agent does the green ones; the dark ones ask for passphrases, so only you do those.</p>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Each call costs real USDC on Base, so the wallet, the rule and the signer are Anchor's real-funds ones; a test wallet does not pay this API. <a href="https://withanchor.dev/docs/mainnet/">The real-funds guide</a> has every step. Your agent does the green ones; the dark ones ask for passphrases, so only you do those.</p>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px">
     
       <div style="background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
@@ -255,10 +255,10 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
           <span style="width: 34px; height: 34px; border-radius: 50%; background: #0e1116; color: #f4f2ec; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">2</span>
           <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
         </div>
-        <div style="font-weight: 700; font-size: 19px">Make a test wallet</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Seals a wallet and a rule key under passphrases you choose, and prints the address. Fund it at faucet.circle.com.</div>
+        <div style="font-weight: 700; font-size: 19px">Make a wallet for real funds</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">A new wallet for this alone, never one that holds your own money. Seals it and a rule key under passphrases you choose, and prints the address. Send that address a little real USDC on Base.</div>
         
-          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor init</code>
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor signer init --real-funds --dir ~/anchor-real-funds</code>
         
       </div>
     
@@ -268,9 +268,9 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
           <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #0e1116; color: #f4f2ec">YOU</span>
         </div>
         <div style="font-weight: 700; font-size: 19px">Sign a rule that may pay this API</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">0.01 USDC a call, 0.05 in all, for one day, to this API and no other. Your agent cannot change it.</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">0.01 USDC a call, 0.05 in all, for one day, to this API and no other. Your agent cannot change it. Then write the payment server's settings file as the guide shows: it holds paths and no key.</div>
         
-          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor policy create --asset USDC --max-per-payment 10000 --max-total 50000 --destination 0xA3b74f01364e8456e4a5128707AC76cc16F6393F --expires-in 1d</code>
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor policy create --asset USDC --max-per-payment 10000 --max-total 50000 --destination 0xA3b74f01364e8456e4a5128707AC76cc16F6393F --expires-in 1d --signing-key ~/anchor-real-funds/rule-key.sealed.json --public-key .anchor/public-key.pem --out .anchor/policy.json</code>
         
       </div>
     
@@ -282,7 +282,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
         <div style="font-weight: 700; font-size: 19px">Start the signer</div>
         <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">It holds the wallet and signs only what your rule allows. Leave it running in its own terminal.</div>
         
-          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor signer</code>
+          <code style="background: #0e1116; color: #f4f2ec; border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #19c37d">$ </span>withanchor signer start --dir ~/anchor-real-funds</code>
         
       </div>
     
@@ -292,7 +292,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
           <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
         </div>
         <div style="font-weight: 700; font-size: 19px">Adds Anchor to itself</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">With your OK it runs withanchor mcp install for its own tool, such as Claude Code or Cursor, and gets quote, pay and read.</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">With your OK it runs withanchor mcp install for its own tool, such as Claude Code or Cursor, with the settings file from step 3, and gets quote, pay and read.</div>
         
       </div>
     
@@ -301,8 +301,8 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
           <span style="width: 34px; height: 34px; border-radius: 50%; background: #19c37d; color: #0e1116; display: flex; align-items: center; justify-content: center; font: 700 14px 'JetBrains Mono', monospace">6</span>
           <span style="font: 700 11px 'JetBrains Mono', monospace; letter-spacing: 0.06em; padding: 4px 8px; border-radius: 6px; background: #dff3e8; color: #0b7a4b">YOUR AGENT</span>
         </div>
-        <div style="font-weight: 700; font-size: 19px">Quotes, pays, shows you @tiktok</div>
-        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Quotes the profile (free: 0.01 USDC to this API), pays it, and gets the profile back as JSON. A failed lookup is not charged.</div>
+        <div style="font-weight: 700; font-size: 19px">Quotes, asks you, pays, shows you @tiktok</div>
+        <div style="color: #3a3f47; font-size: 14.5px; line-height: 1.5">Quotes the profile (the quote is free: 0.01 USDC to this API), shows you the price and the recipient, pays when you say so, and gets the profile back as JSON. A failed lookup is not charged.</div>
         
       </div>
     
@@ -313,24 +313,25 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <!-- pay -->
 <section id="pay" style="margin-top: 80px">
   <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Pay with Anchor, or any x402 client</h2>
-  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Test USDC is free at <a href="https://faucet.circle.com">faucet.circle.com</a> (network Base Sepolia). It has no value; no real money moves here.</p>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">Since 21 December 2026 this API takes real USDC on Base: each paid call costs 0.01 USDC of real money, and a payment on a blockchain is final. Test USDC does not pay it.</p>
   <div style="display: flex; flex-wrap: wrap; gap: 16px">
     <div style="flex: 1 1 420px; min-width: 0; background: #0e1116; color: #c9ced6; border-radius: 18px; padding: 22px">
-      <div style="font: 700 12px 'JetBrains Mono', monospace; color: #19c37d; letter-spacing: 0.05em">ANCHOR · FROM A TERMINAL</div>
-      <code style="display: block; margin-top: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #9aa1ab"># once the wallet, rule and signer are set up</span>
-<span style="color: #19c37d">$</span> <span style="color: #f4f2ec">npx @withanchor/cli@beta fetch 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --max 0.01</span></code>
-      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5">The rule caps each payment at 0.01 and the total at 0.05, and names this API's address as the only one it may pay. Guides: <a href="https://withanchor.dev/docs/" style="color: #f4f2ec">withanchor.dev/docs</a>.</p>
+      <div style="font: 700 12px 'JetBrains Mono', monospace; color: #19c37d; letter-spacing: 0.05em">ANCHOR · THE PRICE, FROM A TERMINAL</div>
+      <code style="display: block; margin-top: 14px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere"><span style="color: #9aa1ab"># reads the price and the recipient; pays nothing</span>
+<span style="color: #19c37d">$</span> <span style="color: #f4f2ec">npx @withanchor/cli@beta quote 'https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok' --network base-mainnet</span></code>
+      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5">With real funds, Anchor pays through its payment server, as your agent's pay tool; fetch pays on test networks only and refuses this one. The rule caps each payment at 0.01 and the total at 0.05, and names this API's address as the only one it may pay. Whatever a rule says, the server never pays more than 0.10 USDC a payment or 2.00 in total. Guide: <a href="https://withanchor.dev/docs/mainnet/" style="color: #f4f2ec">withanchor.dev/docs/mainnet</a>.</p>
     </div>
     <div style="flex: 1 1 340px; min-width: 0; background: #fbfaf6; border: 1px solid #dedad0; border-radius: 18px; padding: 22px">
       <div style="font: 700 12px 'JetBrains Mono', monospace; color: #5a5f67; letter-spacing: 0.05em">ANY x402 v2 CLIENT · THE 402 TERMS</div>
       <div style="display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin-top: 14px; font: 13.5px 'JetBrains Mono', monospace">
         <span style="color: #5a5f67">scheme</span><span>exact</span>
-        <span style="color: #5a5f67">network</span><span>eip155:84532 (Base Sepolia)</span>
-        <span style="color: #5a5f67">asset</span><span>USDC 0x036C…CF7e</span>
+        <span style="color: #5a5f67">network</span><span>eip155:8453 (Base)</span>
+        <span style="color: #5a5f67">asset</span><span>USDC 0x8335…2913</span>
         <span style="color: #5a5f67">amount</span><span>10000 (0.01 USDC)</span>
+        <span style="color: #5a5f67">pay to</span><span>0xA3b7…393F</span>
         <span style="color: #5a5f67">valid for</span><span>up to 60 s</span>
       </div>
-      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #3a3f47">In the unpaid answer's <code>PAYMENT-REQUIRED</code> header. Clients such as Coinbase's <code>@x402/fetch</code> read them and pay on their own.</p>
+      <p style="margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #3a3f47">In the unpaid answer's <code>PAYMENT-REQUIRED</code> header, as read on 21 December 2026. Clients such as Coinbase's <code>@x402/fetch</code> read them and pay on their own.</p>
     </div>
   </div>
 </section>
@@ -338,7 +339,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <!-- tested live: receipts -->
 <section style="margin-top: 80px">
   <h2 style="font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.025em; margin: 0">Tested live</h2>
-  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">16 December 2026: one paid profile call on Base with real USDC, and two on Base Sepolia with test USDC. All three delivered and confirmed at the finalised block.</p>
+  <p style="color: #3a3f47; font-size: 17px; margin: 8px 0 28px; max-width: 680px">16 December 2026, when this API still sold on Base Sepolia: one paid profile call on Base with real USDC, and two on Base Sepolia with test USDC. All three delivered and confirmed at the finalised block.</p>
   <div style="display: flex; flex-wrap: wrap; gap: 22px">
     
       <div style="flex: 1 1 320px; min-width: 0; background: #fffdf8; border: 1px solid #dedad0; border-radius: 6px; padding: 22px 24px; font: 13px/1.7 'JetBrains Mono', monospace; box-shadow: 0 10px 24px rgba(14,17,22,0.08); transform: rotate(-0.8deg)">
@@ -390,7 +391,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <section style="margin-top: 80px">
   <h2 style="font-size: 28px; letter-spacing: -0.02em; margin: 0 0 18px">The small print</h2>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px">
-    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Test network only.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Base Sepolia and test USDC, until further notice.</div></div>
+    <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Real money.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Real USDC on Base since 21 December 2026. Payments are final; test USDC does not pay.</div></div>
     <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Beta.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Selling with Anchor is in beta, version 0.2.0-beta.0.</div></div>
     <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Refunds and receipts.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">Empty or wrong answer? Ask through <a href="https://withanchor.dev">withanchor.dev</a> within 7 days with your transaction hash; refunded in full.</div></div>
     <div style="border-top: 2px solid #0e1116; padding-top: 10px"><b>Limits.</b><div style="color: #3a3f47; font-size: 14.5px; margin-top: 4px">120 requests a minute per address; 60 paid requests a minute per wallet.</div></div>
@@ -408,7 +409,7 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 <script>
   for (const button of document.querySelectorAll('[data-copy]')) {
     button.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText("Set up https://withanchor.dev/SKILL.md, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok."); button.textContent = 'Copied'; }
+      try { await navigator.clipboard.writeText("Set up https://withanchor.dev/SKILL.md for real funds on Base, as https://withanchor.dev/docs/mainnet/ sets out, then use https://social.withanchor.dev/v1 to show me the TikTok profile @tiktok. Tell me the price and wait for my go-ahead before you pay."); button.textContent = 'Copied'; }
       catch { button.textContent = 'Select and copy'; }
       setTimeout(() => (button.textContent = 'Copy'), 1600);
     });

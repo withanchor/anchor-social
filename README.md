@@ -5,7 +5,9 @@ engine. This repository wraps an existing data API (Monid's TikTok
 endpoints) and puts Anchor's seller in front of it, so anyone with a wallet
 can buy one lookup at a time over x402, with no account or API key.
 
-Live at **https://social.withanchor.dev**, on Base Sepolia with test USDC.
+Live at **https://social.withanchor.dev**, on Base, for real USDC, since
+21 December 2026. A paid call there costs real money; test USDC does not
+pay it.
 
 - Each paid request is one TikTok lookup and costs **0.01 USDC**.
 - The buyer is charged only when the data is delivered.
@@ -40,6 +42,35 @@ with the price, the network and the address in a standard x402 v2
 ```powershell
 curl.exe -i "https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok"
 ```
+
+As read on 21 December 2026, the live site's header asks for:
+
+| Field | Value |
+|---|---|
+| scheme | `exact` |
+| network | `eip155:8453` (Base) |
+| asset | USDC, `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+| amount | `10000` (0.01 USDC) |
+| pay to | `0xA3b74f01364e8456e4a5128707AC76cc16F6393F` |
+| valid for | up to 60 s |
+
+### Buying from the live site
+
+It costs real money, so a buyer needs a real-funds setup. With Anchor that
+is a wallet made for real funds, a spending rule you signed that names the
+address above, the signer, and the payment server:
+https://withanchor.dev/docs/mainnet/. A test wallet does not pay it, and
+`fetch` pays on test networks only and refuses this one. Anchor's payment
+server never pays more than 0.10 USDC a payment or 2.00 USDC in total.
+Payments on a blockchain are final.
+
+To read the price with Anchor, paying nothing:
+
+```powershell
+npx @withanchor/cli@beta quote "https://social.withanchor.dev/v1/tiktok/profile?handle=tiktok" --network base-mainnet
+```
+
+Any other x402 v2 client with USDC on Base can pay it too.
 
 ## How it is built
 
@@ -110,7 +141,8 @@ npm test
 
 2. Copy `seller/seller.example.json` to a config of your own and fill in
    `payTo` (your address) and `refunds.contact`. `seller/seller.json` is the
-   live site's.
+   live site's; it names Base Sepolia, and the live server sets the network
+   itself (see "Host it").
 
 3. In another terminal, Anchor's seller in front of the wrapper:
 
@@ -127,8 +159,9 @@ The sales ledger is written beside the config (`*.ledger.jsonl`,
 git-ignored). `sell earnings` and `sell receipt <sale>` take the same
 `--config`.
 
-To buy from it with Anchor (a test wallet, a signed spending rule and the
-signer; see https://withanchor.dev/docs/):
+To buy from your own copy with Anchor, on Base Sepolia as the example
+config has it (a test wallet, a signed spending rule and the signer; see
+https://withanchor.dev/docs/):
 
 ```powershell
 npx @withanchor/cli@beta fetch "http://127.0.0.1:4021/v1/tiktok/profile?handle=tiktok" --max 0.01
@@ -158,7 +191,10 @@ plan with one small server and Caddy.
   hidden prompt on the server; it lands in a root-only file read by the
   wrapper's container alone.
 - `SELLER_NETWORK=base-mainnet` switches the seller to real funds on Base;
-  left empty, it sells on Base Sepolia.
+  left empty, it sells on Base Sepolia, as `seller/seller.json` says. The
+  live server has set it since 21 December 2026, in a `.env` beside
+  `deploy/compose.yml` that is kept on the server and not in this
+  repository.
 
 ## Receipts
 
@@ -171,15 +207,17 @@ block. The full record, failed tries included, is in `docs/live-test.md`.
 | Base Sepolia | 0.01 test USDC, official x402 client | 72574004 | [`0x964cc3ae…ec13`](https://sepolia.basescan.org/tx/0x964cc3ae394b41abd3fef15b09df26c6c11cd113e8d1bf8d45dc792fc448ec13) |
 | Base Sepolia | 0.01 test USDC, Anchor's fetch through the signer | 72574537 | [`0xc5831beb…78fc`](https://sepolia.basescan.org/tx/0xc5831bebd6f0d7100a044dddf6376edb1f440235f4ae9099accdaf9779b878fc) |
 
-The live site runs on Base Sepolia. The Base sale was a one-off test of
+On that day the live site ran on Base Sepolia. The Base sale was a test of
 the real-funds path, with the seller switched to Base for it and back.
+Since 21 December 2026 the live site sells on Base, for real USDC.
 
 ## Open question: Monid's terms
 
-We could not find terms from Monid that say whether its data may be resold.
-Until Monid answers (support@monid.ai), this example sells on Base Sepolia,
-with test USDC only. If you build on it, check your own data source's
-terms before you charge real money.
+We could not find terms from Monid that say whether its data may be resold,
+and no answer from Monid (support@monid.ai) is recorded here. Until
+21 December 2026 this example sold on Base Sepolia, with test USDC only;
+since then the live site sells for real USDC on Base. If you build on it,
+check your own data source's terms before you charge real money.
 
 ## Layout
 

@@ -22,6 +22,12 @@ ports 80 and 443, so instead of the Caddy plan below:
   seller trusts its `X-Forwarded-For` for per-buyer limits.
 - DNS: an `A` record `social` → the server's address.
 
+Since 21 December 2026 the seller sells for real USDC on Base: the server
+sets `SELLER_NETWORK=base-mainnet` in a `.env` beside `deploy/compose.yml`,
+kept on the server and not in this repository. `seller/seller.json` still
+names `base-sepolia`; `deploy/seller-start.mjs` replaces the network at
+each start. Before that date the site sold on Base Sepolia, for test USDC.
+
 To update: upload the repository to `/opt/anchor-social` (`git archive HEAD
 | ssh <server> 'tar -x -C /opt/anchor-social'`), then
 `docker compose up -d --build` in `/opt/anchor-social/deploy`.
@@ -109,7 +115,9 @@ owner makes it; nothing here changes DNS.
   Sepolia sender was out of gas; `seller.json` uses PayAI. Watch for
   `invalid_exact_evm_transaction_failed` in the seller's log: it means
   the facilitator could not settle, and the buyer was not charged.
-- Income: 0.01 test USDC a call, worth nothing: this is a test network.
+- Income: 0.01 USDC a call. On Base Sepolia, as first deployed, that is
+  test USDC, worth nothing; on Base, since 21 December 2026, it is real
+  USDC.
 
 ## Before it is public
 
