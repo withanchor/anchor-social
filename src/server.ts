@@ -21,6 +21,8 @@ export interface SocialApiOptions {
   fetch?: typeof fetch;
   /** How long one request may take here, in ms. Below the seller's upstream timeout (18 s in seller.json). */
   deadlineMs?: number;
+  /** How long /health and /v1 report Monid as unavailable after it would not run, in ms. Default 10 minutes. */
+  unavailableMs?: number;
   pollMs?: number;
   /** At most this many Monid runs at once; more are answered 503. */
   maxConcurrent?: number;
@@ -50,9 +52,12 @@ const FAILURE_MESSAGE: Record<FailureReason, string> = {
   timeout: 'the data source did not answer in time; try again',
   monid_rate_limited: 'busy; try again shortly',
   blocked: 'temporarily unavailable',
-  monid_balance: 'temporarily unavailable',
+  monid_balance: "temporarily unavailable: the data provider's prepaid credit ran out",
   monid_auth: 'temporarily unavailable',
 };
+
+/** Failures that mean Monid will not run anything for this workspace until a person acts. */
+const WORKSPACE_REASONS: ReadonlySet<FailureReason> = new Set(['monid_balance', 'monid_auth', 'blocked']);
 
 function send(res: ServerResponse, status: number, body: unknown): void {
   let text = JSON.stringify(body);
@@ -72,16 +77,30 @@ export function createSocialApi(options: SocialApiOptions): { server: Server; sp
   const log = (line: string) => (options.log ?? console.log)(redact(line, apiKey));
   const spending: Spending = { runs: 0, usd: 0 };
   let inFlight = 0;
+  // Monid would not run anything for this workspace (no credit, key refused, a
+  // workspace control). /health and /v1 say so, so an agent can see it before
+  // it pays and a monitor can see it at all. Cleared by the next run Monid
+  // accepts, or after unavailableMs, when the next paid request tries again.
+  const unavailableMs = options.unavailableMs ?? 10 * 60_000;
+  let unavailable: { reason: FailureReason; since: number } | undefined;
+  const stillUnavailable = () => (unavailable && Date.now() - unavailable.since < unavailableMs ? unavailable : undefined);
 
   const handle = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     if (url.pathname === '/health') {
       if (req.method !== 'GET') return send(res, 405, { error: 'GET only' });
+      const down = stillUnavailable();
+      if (down) return send(res, 503, { ok: false, unavailable: FAILURE_MESSAGE[down.reason], since: new Date(down.since).toISOString() });
       return send(res, 200, { ok: true });
     }
     if (url.pathname === '/v1' || url.pathname === '/v1/') {
       if (req.method !== 'GET') return send(res, 405, { error: 'GET only' });
-      return send(res, 200, { routes: ROUTES.map((r) => ({ method: 'GET', path: r.path, summary: r.summary })) });
+      const down = stillUnavailable();
+      return send(res, 200, {
+        available: !down,
+        ...(down ? { unavailable: `${FAILURE_MESSAGE[down.reason]}; paid requests answer 503 and nothing is charged` } : {}),
+        routes: ROUTES.map((r) => ({ method: 'GET', path: r.path, summary: r.summary })),
+      });
     }
     const route = ROUTES.find((r) => r.path === url.pathname);
     if (!route) return send(res, 404, { error: 'not found', routes: ROUTES.map((r) => r.path) });
@@ -115,6 +134,16 @@ export function createSocialApi(options: SocialApiOptions): { server: Server; sp
           totalUsd: Number(spending.usd.toFixed(6)),
         }),
       );
+
+      if (outcome.kind === 'failed' && WORKSPACE_REASONS.has(outcome.reason)) {
+        if (!stillUnavailable()) {
+          const hint = outcome.reason === 'monid_balance' ? ' Top up the Monid workspace wallet.' : '';
+          log(`ATTENTION: Monid would not run (${outcome.reason}${outcome.detail ? `: ${outcome.detail}` : ''}). /health answers 503 and /v1 says unavailable until a run succeeds.${hint}`);
+        }
+        unavailable = { reason: outcome.reason, since: Date.now() };
+      } else if (outcome.kind !== 'failed') {
+        unavailable = undefined;
+      }
 
       if (outcome.kind === 'ok') {
         if (!route.hasData(outcome.data)) return send(res, 404, { error: 'nothing was found for this input; nothing was charged' });

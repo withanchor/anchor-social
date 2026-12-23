@@ -15,6 +15,9 @@ export interface FakeRun {
   data?: unknown;
   error?: unknown;
   cost?: number;
+  /** For a BLOCKED run: Monid's reason and the controls that blocked it. */
+  reason?: string;
+  controls?: Array<{ controlId?: string; controlType?: string }>;
   /** Delay before POST answers, in ms. */
   delayMs?: number;
 }
@@ -55,6 +58,7 @@ export async function startFakeMonid(): Promise<FakeMonid> {
       status,
       cost: done ? { value: entry.plan.cost ?? 0.00015, currency: 'USD' } : null,
       providerResponse: done ? { httpStatus: entry.plan.providerStatus ?? 200, data: entry.plan.data, error: entry.plan.error } : null,
+      ...(status === 'BLOCKED' ? { reason: entry.plan.reason, controls: entry.plan.controls } : {}),
     };
   };
 

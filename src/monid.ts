@@ -47,7 +47,7 @@ export type FailureReason =
   | 'timeout' // the run TIMED_OUT, or our deadline passed first
   | 'blocked' // a workspace control (balance, budget, cap) blocked the run
   | 'monid_auth' // Monid refused the key (401/403)
-  | 'monid_balance' // Monid said the balance is too low (402)
+  | 'monid_balance' // Monid said the balance is too low (402), or blocked the run on the workspace wallet's balance
   | 'monid_rate_limited' // Monid's own 429
   | 'monid_error' // Monid answered something else we cannot use
   | 'unreachable'; // no answer from Monid at all
@@ -107,7 +107,15 @@ interface RunBody {
   providerResponse?: { httpStatus?: number; data?: unknown; error?: unknown } | null;
   output?: unknown;
   error?: { message?: string; code?: string } | string;
+  /** Why a BLOCKED run was blocked, in words. */
+  reason?: string;
+  /** The workspace controls that blocked it. */
+  controls?: Array<{ controlId?: string; controlType?: string }>;
 }
+
+/** A BLOCKED run that the workspace wallet's balance blocked: Monid names the control. */
+const blockedOnBalance = (run: RunBody): boolean =>
+  Array.isArray(run.controls) && run.controls.some((c) => /WALLET_BALANCE/.test(`${c?.controlId ?? ''} ${c?.controlType ?? ''}`));
 
 const costOf = (run: RunBody): number | undefined => (typeof run.cost?.value === 'number' ? run.cost.value : undefined);
 
@@ -170,7 +178,10 @@ export async function runMonid(input: MonidRunInput, options: MonidOptions): Pro
       cost = costOf(run) ?? cost;
     }
 
-    if (run.status === 'BLOCKED') return failed('blocked');
+    if (run.status === 'BLOCKED') {
+      const why = typeof run.reason === 'string' ? run.reason.slice(0, 200) : undefined;
+      return failed(blockedOnBalance(run) ? 'monid_balance' : 'blocked', why);
+    }
     if (run.status === 'TIMED_OUT') return failed('timeout');
     if (run.status !== 'COMPLETED') return failed('provider_error', `run ${run.status}`);
 

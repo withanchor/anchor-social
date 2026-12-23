@@ -157,6 +157,50 @@ describe('every answer that does not deliver is 4xx or 5xx, so the seller cancel
     });
   }
 
+  it('a run blocked on the workspace wallet: 503 that says the credit ran out, and /health and /v1 show it until a run succeeds', async () => {
+    const reason = 'Not enough wallet balance: this run requires ~$0.00015, but your wallet has $0.000025.';
+    monid.next = { statuses: ['BLOCKED'], reason, controls: [{ controlId: 'WALLET_BALANCE', controlType: 'WORKSPACE_WALLET_BALANCE' }] };
+    const blocked = await get('/v1/tiktok/profile?handle=broke');
+    assert.equal(blocked.status, 503);
+    assert.match(String(blocked.body.error), /credit ran out; nothing was charged/);
+    assert.ok(logs.some((line) => line.startsWith('ATTENTION: Monid would not run (monid_balance: Not enough wallet balance') && line.includes('Top up')));
+
+    const health = await get('/health');
+    assert.equal(health.status, 503);
+    assert.equal(health.body.ok, false);
+    const index = await get('/v1');
+    assert.equal(index.status, 200);
+    assert.equal(index.body.available, false);
+    assert.match(String(index.body.unavailable), /credit ran out/);
+
+    monid.next = { data: PROFILE };
+    assert.equal((await get('/v1/tiktok/profile?handle=tiktok')).status, 200);
+    assert.deepEqual((await get('/health')).body, { ok: true });
+    assert.equal((await get('/v1')).body.available, true);
+  });
+
+  it('a run blocked by another control stays "temporarily unavailable"', async () => {
+    monid.next = { statuses: ['BLOCKED'], reason: 'Monthly budget reached', controls: [{ controlId: 'BUDGET', controlType: 'WORKSPACE_BUDGET' }] };
+    const { status, body } = await get('/v1/tiktok/profile?handle=capped');
+    assert.equal(status, 503);
+    assert.equal(body.error, 'temporarily unavailable; nothing was charged');
+    monid.next = { data: PROFILE };
+    assert.equal((await get('/v1/tiktok/profile?handle=tiktok')).status, 200);
+  });
+
+  it('the unavailable notice lapses after its time, so the next paid request tries Monid again', async () => {
+    const api = createSocialApi({ apiKey: KEY, monidBaseUrl: monid.url, pollMs: 20, deadlineMs: 1500, unavailableMs: 50, log: () => {} });
+    await new Promise<void>((resolve) => api.server.listen(0, '127.0.0.1', resolve));
+    const at = `http://127.0.0.1:${(api.server.address() as AddressInfo).port}`;
+    monid.next = { statuses: ['BLOCKED'], controls: [{ controlId: 'WALLET_BALANCE' }] };
+    assert.equal((await fetch(`${at}/v1/tiktok/profile?handle=a`)).status, 503);
+    assert.equal((await fetch(`${at}/health`)).status, 503);
+    await new Promise((r) => setTimeout(r, 80));
+    assert.equal((await fetch(`${at}/health`)).status, 200);
+    api.server.closeAllConnections();
+    await new Promise((r) => api.server.close(r));
+  });
+
   it('Monid too slow: 504 before the deadline the seller allows', async () => {
     monid.next = { delayMs: 3000, data: PROFILE };
     const started = Date.now();
